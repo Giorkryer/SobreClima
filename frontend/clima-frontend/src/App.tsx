@@ -1,0 +1,57 @@
+import { useState } from 'react';
+import { WeatherSearch } from './features/weather/components/WeatherSearch';
+import { WeatherCard } from './features/weather/components/WeatherCard';
+import { getWeatherByCity } from './features/weather/services/weatherService';
+import type { WeatherData } from './features/weather/types/weather';
+import './index.css';
+
+function App() {
+  const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleSearch = async (city: string) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await getWeatherByCity(city);
+      setWeather(data);
+    } catch (err: any) {
+      if (err.response && err.response.data && err.response.data.error) {
+        setError(err.response.data.error);
+      } else {
+        setError('Não foi possível conectar ao servidor de clima.');
+      }
+      setWeather(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4">
+      <div className="max-w-md w-full bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+        <header className="text-center mb-8">
+          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+            Clima de Hoje
+          </h1>
+          <p className="text-gray-500 mt-2 text-sm">
+            Veja o clima das suas cidades favoritas
+          </p>
+        </header>
+
+        <WeatherSearch onSearch={handleSearch} loading={loading} />
+
+        {error && (
+          <div className="mt-6 p-4 bg-red-50 border border-red-100 text-red-600 text-sm rounded-2xl text-center font-medium">
+            {error}
+          </div>
+        )}
+
+        {weather && !loading && <WeatherCard data={weather} />}
+      </div>
+    </div>
+  );
+}
+
+export default App;
