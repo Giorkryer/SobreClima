@@ -3,6 +3,7 @@ Rails.application.routes.draw do
     namespace :v1 do
       get 'weather', to: 'weather#show'
       get 'cities', to: 'cities#index'
+      resources :favorite_cities, only: [:index, :create, :destroy]
     end
   end
 end
