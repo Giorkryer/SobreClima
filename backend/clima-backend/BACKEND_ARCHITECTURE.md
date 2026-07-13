@@ -22,9 +22,12 @@ Os controllers estão localizados em `app/controllers/` e utilizam versionamento
 - **Exemplo**: `app/controllers/api/v1/weather_controller.rb`
 - O versionamento garante que, caso a API mude futuramente, a versão `v1` possa ser mantida para retrocompatibilidade.
 
-### 2. Integrações Externas e Cache
-As requisições para APIs de terceiros (como a OpenWeather) são feitas utilizando a gem `HTTParty`. Essa lógica de integração foi extraída dos controllers e encapsulada em **Service Objects** (ex: `OpenWeatherService`), permitindo que os Controllers permaneçam focados apenas em responder à web.
-Além disso, a aplicação utiliza o sistema de cache nativo do Rails (`Rails.cache.fetch`) nesses serviços para salvar os resultados das buscas climáticas por um período de tempo (ex: 30 minutos), reduzindo gargalos e otimizando o limite da API externa.
+### 2. Integrações Externas, Cache e Validações
+As requisições para APIs de terceiros (como a OpenWeather) são feitas utilizando a gem `HTTParty`. Em grande parte da aplicação, a integração é encapsulada em **Service Objects** (ex: `OpenWeatherService`), permitindo que os Controllers permaneçam enxutos e focados.
+Além disso, a aplicação utiliza o sistema de cache nativo do Rails (`Rails.cache.fetch`) nesses serviços para salvar os resultados das buscas climáticas por um período de tempo, otimizando limites de requisições.
+
+**Exceção de Validação Estrita (Bypass do Cache)**:
+Quando a comunicação externa for estritamente para **validação antes de uma inserção no banco** (como no `FavoriteCitiesController#create`), nós optamos por ignorar a camada de Service Object e o Cache para fazer a chamada diretamente via `HTTParty` no controller. Isso evita problemas em que um falso-positivo em cache, ou um erro silencioso no `fetch`, enganem a validação e permitam a inserção de dados inconsistentes (ex: cidades inválidas). Essa abordagem mais bruta garante total consistência nas regras de negócio críticas.
 
 ### 3. Segurança e Variáveis de Ambiente
 A chave de API (`OPENWEATHER_API_KEY`) é injetada através do `ENV`, sendo lida dos arquivos `.env` gerenciados pelo `dotenv-rails`. Nenhuma chave sensível é incluída no código-fonte.
