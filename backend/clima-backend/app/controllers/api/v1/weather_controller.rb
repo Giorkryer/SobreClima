@@ -12,9 +12,6 @@ class Api::V1::WeatherController < ApplicationController
 
     response = HTTParty.get(url)
 
-    puts "=== STATUS DA RESPOSTA: #{response.code} ==="
-    puts "=== CORPO DA RESPOSTA: #{response.body} ==="
-
     if response.success?
       weather_data = {
         city: response['name'],
@@ -29,5 +26,7 @@ class Api::V1::WeatherController < ApplicationController
     else
       render json: { error: "Erro retornado pela OpenWeather: #{response.body}" }, status: :bad_request
     end
+
+    
   end
 end
