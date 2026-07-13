@@ -6,11 +6,27 @@ module Api
       end
 
       def create
-        city = FavoriteCity.new(city_params)
+        city_name = city_params[:name]
         
-        if FavoriteCity.exists?(name: city.name)
+        api_key = ENV['OPENWEATHER_API_KEY']&.strip
+        url = "https://api.openweathermap.org/data/2.5/weather?q=#{CGI.escape(city_name)}&appid=#{api_key}&units=metric&lang=pt_br"
+        response = HTTParty.get(url)
+        
+        if !response.success?
+          render json: { error: 'Cidade não encontrada' }, status: :unprocessable_entity
+          return
+        end
+        
+        official_name = response['name']
+        
+        if FavoriteCity.exists?(name: official_name)
           render json: { error: 'Cidade já está nos favoritos' }, status: :unprocessable_entity
-        elsif city.save
+          return
+        end
+        
+        city = FavoriteCity.new(name: official_name)
+        
+        if city.save
           render json: city, status: :created
         else
           render json: { errors: city.errors.full_messages }, status: :unprocessable_entity
