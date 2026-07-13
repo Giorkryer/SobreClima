@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { WeatherSearch } from './features/weather/components/WeatherSearch';
 import { WeatherCard } from './features/weather/components/WeatherCard';
 import { getWeatherByCity } from './features/weather/services/weatherService';
+import { FavoriteCitiesList } from './features/weather/components/FavoriteCitiesList';
 import type { WeatherData } from './features/weather/types/weather';
 import './index.css';
 
@@ -29,8 +30,8 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4">
-      <div className="max-w-md w-full bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+    <div className="min-h-screen bg-[#FFF] flex flex-col justify-center items-center p-4 py-8">
+      <div className="max-w-md w-full bg-[#FFF] rounded-3xl p-8 shadow-sm border border-gray-100 mb-6">
         <header className="text-center mb-8">
           <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
             Clima de Hoje
@@ -50,6 +51,8 @@ function App() {
 
         {weather && !loading && <WeatherCard data={weather} />}
       </div>
+      
+      <FavoriteCitiesList onSelectCity={handleSearch} />
     </div>
   );
 }
