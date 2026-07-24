@@ -11,7 +11,7 @@ O projeto foi construído utilizando as seguintes tecnologias mais modernas do e
 - **Vite 8**: Ferramenta de build de última geração para frontends, garantindo inicialização quase instantânea e Hot Module Replacement (HMR) extremamente rápido.
 - **Tailwind CSS v4**: Framework CSS utilitário (utility-first) para criação e manutenção ágil de estilos responsivos e dinâmicos sem sair do HTML/JSX.
 - **Axios**: Cliente HTTP robusto baseado em Promises para a comunicação transparente com o backend RESTful.
-- **LineIcons & SVG Inline**: A biblioteca LineIcons é usada para ícones de suporte na interface. No entanto, para botões e ações críticas (como o botão de exclusão), priorizamos o uso de **ícones SVG nativos/inline** (ex: Heroicons) para garantir 100% de confiabilidade na renderização, evitando falhas por incompatibilidade de versões ou falha no carregamento de dependências externas.
+- **LineIcons, SVG Inline e Assets Estáticos**: A biblioteca LineIcons é usada para ícones de suporte na interface. Para botões e ações críticas, priorizamos **ícones SVG nativos/inline**. Além disso, ilustrações principais (como variações de clima e mascotes em formato PNG) são armazenadas em `src/assets/` e importadas dinamicamente via ESM do Vite para assegurar que a ferramenta de build aplique *hashing* e otimização nesses arquivos.
 
 ## 🏗 Arquitetura de Pastas
 
