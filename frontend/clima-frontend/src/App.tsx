@@ -1,23 +1,34 @@
 import { useState } from 'react';
 import { WeatherSearch } from './features/weather/components/WeatherSearch';
 import { WeatherCard } from './features/weather/components/WeatherCard';
-import { getWeatherByCity } from './features/weather/services/weatherService';
 import { FavoriteCitiesList } from './features/weather/components/FavoriteCitiesList';
-import type { WeatherData } from './features/weather/types/weather';
+import { HourlyForecast } from './features/weather/components/HourlyForecast';
+import { getWeatherByCity, getForecastByCity } from './features/weather/services/weatherService';
+import type { WeatherData, ForecastItem } from './features/weather/types/weather';
 import mascoteIcon from './assets/icons/mascote.png';
 import './index.css';
 
 function App() {
   const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [forecast, setForecast] = useState<ForecastItem[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleSearch = async (city: string) => {
+    // Evita recarregar se a cidade solicitada for a mesma que já está sendo exibida (ignorando maiúsculas/minúsculas)
+    if (weather && weather.city.toLowerCase() === city.toLowerCase()) {
+      return;
+    }
+
     setLoading(true);
     setError(null);
     try {
-      const data = await getWeatherByCity(city);
-      setWeather(data);
+      const [weatherData, forecastData] = await Promise.all([
+        getWeatherByCity(city),
+        getForecastByCity(city)
+      ]);
+      setWeather(weatherData);
+      setForecast(forecastData);
     } catch (err: any) {
       if (err.response && err.response.data && err.response.data.error) {
         setError(err.response.data.error);
@@ -25,6 +36,7 @@ function App() {
         setError('Não foi possível conectar ao servidor de clima.');
       }
       setWeather(null);
+      setForecast(null);
     } finally {
       setLoading(false);
     }
@@ -54,6 +66,10 @@ function App() {
         )}
 
         {weather && !loading && <WeatherCard data={weather} />}
+      </div>
+      
+      <div className="max-w-md w-full">
+        {forecast && !loading && <HourlyForecast data={forecast} />}
       </div>
       
       <FavoriteCitiesList onSelectCity={handleSearch} />
