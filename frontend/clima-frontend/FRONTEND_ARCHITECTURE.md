@@ -22,7 +22,7 @@ A estrutura de código fonte (`src/`) segue os seguintes princípios:
 ### 1. `features/`
 Este diretório hospeda a lógica de domínios específicos de negócio. Tudo o que é relacionado a um domínio específico fica restrito à sua pasta.
 Por exemplo, o domínio `weather` tem sua própria estrutura, englobando funcionalidades completas como a busca de previsão do tempo e o gerenciamento de **Cidades Favoritas**:
-- **`components/`**: Componentes React pertencentes àquela funcionalidade (ex: cartões de clima, formulários de busca, lista de cidades favoritas).
+- **`components/`**: Componentes React pertencentes àquela funcionalidade (ex: cartões de clima, formulários de busca, lista de cidades favoritas, previsão por horas).
 - **`services/`**: Chamadas de API, endpoints e manipulações de dados exclusivos do domínio (ex: consultar previsão e chamadas ao backend para os favoritos).
 - **`types/`**: Definições de tipagem e interfaces TypeScript representativas das entidades dessa feature.
 
@@ -31,6 +31,7 @@ Essa separação previne o acoplamento excessivo e a dificuldade de navegação 
 ### 2. `shared/`
 Contém todas as peças de código transversais, ou seja, aquelas compartilhadas por toda a aplicação ou por diversas features.
 - **`services/api.ts`**: Configuração central do cliente HTTP global (Axios), como `baseURL`, `interceptors` globais para headers, etc.
+- **`utils/`**: Funções e lógicas puras reaproveitáveis (ex: `iconUtils.ts` para mapeamento de ilustrações).
 
 ### 3. Raiz do `src/`
 Responsável pelo "bootstrap" (inicialização) da aplicação:
@@ -46,3 +47,4 @@ Para manter a consistência e a facilidade de manutenção no projeto, seguimos 
 2. **Tipagem Mandatória**: Aproveite o máximo do TypeScript. Todo serviço da API deve ter suas `Request` e `Response` mapeadas na pasta `types/` da respectiva feature.
 3. **Estilização com Tailwind**: Utilize as classes utilitárias do Tailwind CSS em vez de criar arquivos de folha de estilo externos (evitar CSS puro ou SASS/SCSS), a não ser que extremamente necessário em animações globais no `index.css`.
 4. **Camada de Serviço HTTP**: Os componentes React não devem fazer fetch direto nem conhecer as URLs. A camada de `services/` da feature deve se responsabilizar por expor funções limpas (ex: `getForecast(city)`) que os componentes chamam.
+5. **Buscas em Paralelo**: Para otimizar o tempo de carregamento e UX, requisições independentes que alimentam a mesma visualização (ex: clima atual e previsão de horas) devem ser disparadas paralelamente utilizando `Promise.all` em vez de sequencialmente.

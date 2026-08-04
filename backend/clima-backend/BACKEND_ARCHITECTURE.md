@@ -40,3 +40,4 @@ Para manter o backend limpo e escalável, recomendamos as seguintes diretrizes:
 2. **Versionamento de API**: Todos os novos endpoints devem ser criados sob o namespace da versão mais recente (`Api::V1::`).
 3. **Respostas Estruturadas**: Os retornos devem sempre seguir uma estrutura consistente de JSON, lidando apropriadamente com os HTTP Status Codes adequados (`:ok` para sucesso, `:bad_request` ou `:not_found` para erros).
 4. **Variáveis de Ambiente**: Qualquer nova credencial, token ou configuração específica do ambiente deve obrigatoriamente passar pelo `.env` e nunca ser "hardcoded" na aplicação.
+5. **Formatação e Payload**: O backend deve ser responsável por limpar, filtrar e limitar os dados brutos de APIs externas antes de devolvê-los. Por exemplo, a rota de previsão deve extrair, formatar a data e retornar apenas os campos necessários (temperatura, ícone) em vez de enviar o JSON gigante e complexo da OpenWeather para o frontend.
