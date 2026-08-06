@@ -48,7 +48,7 @@ function App() {
         <header className="flex flex-col items-center justify-center mb-8">
           <div className="flex items-center gap-3">
             <img src={mascoteIcon} alt="Mascote Clima Bom" className="w-24 h-24 object-contain drop-shadow-sm" />
-            <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap">
+            <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight whitespace-nowrap">
               Previsão do Tempo
             </h1>
           </div>
